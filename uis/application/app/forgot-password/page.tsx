@@ -26,7 +26,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-[min(500px,92%)] items-center py-10">
-      <section className="w-full rounded-3xl border border-cyan-100/10 bg-[linear-gradient(145deg,#10213a,#172842)] p-7 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-9">
+      <section className="w-full rounded-3xl border border-cyan-100/10 bg-[var(--panel)] p-7 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-9">
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-300 uppercase">Account recovery</p>
         <h1 className="mt-3 text-3xl font-semibold text-white" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Recupera tu contraseña</h1>
         <p className="mt-2 text-sm leading-6 text-slate-300">Introduce tu email corporativo y te enviaremos instrucciones para continuar.</p>

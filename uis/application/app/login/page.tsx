@@ -35,7 +35,7 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-[min(440px,92%)] items-center py-10">
-      <section className="w-full rounded-3xl border border-cyan-100/10 bg-[linear-gradient(145deg,#10213a,#172842)] p-7 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-9">
+      <section className="w-full rounded-3xl border border-cyan-100/10 bg-[var(--panel)] p-7 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-9">
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-300 uppercase">
           TrackFlow access
         </p>

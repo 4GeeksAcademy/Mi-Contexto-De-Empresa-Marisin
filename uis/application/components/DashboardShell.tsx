@@ -4,7 +4,7 @@ import Link from "next/link";
 export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="dashboard-shell py-8 md:py-10">
-      <header className="rounded-3xl border border-cyan-100/10 bg-[linear-gradient(135deg,#10213a_0%,#1d2f4f_100%)] p-6 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-8">
+      <header className="rounded-3xl border border-cyan-100/10 bg-[var(--panel)] p-6 shadow-[0_20px_50px_rgba(7,13,25,0.45)] md:p-8">
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-300 uppercase">TrackFlow Internal Console</p>
         <h1
           className="mt-2 text-3xl font-semibold text-white md:text-4xl"
