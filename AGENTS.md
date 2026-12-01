@@ -43,11 +43,31 @@ Reglas de ubicación:
 
 ## 3. Entorno y comandos
 
+Preparación (una vez por Codespace o por terminal):
+
 ```bash
 uv sync                                   # dependencias de Python (uv.lock)
 source .venv/bin/activate                 # en cada terminal nueva
 docker compose up -d redis qdrant         # servicios que necesitan el agente, Celery y el RAG
-python -m uvicorn services.api.main:app --port 8000 --reload
+```
+
+Arranque, cada proceso en su propia terminal:
+
+| Proceso | Comando | Puerto |
+|---|---|---|
+| API | `python -m uvicorn services.api.main:app --port 8000 --reload` | 8000 (Swagger en `/docs`) |
+| Website | `cd uis/website && npm run dev -- --port 3000` | 3000 |
+| Backoffice | `cd uis/backoffice && npm run dev -- --port 3001` | 3001 |
+| Application | `cd uis/application && npm run dev -- --port 3002` | 3002 |
+| Worker de Celery | `celery -A services.celery_app worker -l info` | — |
+| Servidor MCP | `python -m mcps.trackflow_mcp` | 8001 |
+
+- La primera vez en cada app de `uis/` hay que ejecutar `npm install` dentro de su carpeta.
+- El backoffice y application necesitan la API arrancada para iniciar sesión y cargar datos.
+
+Tests:
+
+```bash
 python -m pytest -q                       # suite completa
 ```
 
