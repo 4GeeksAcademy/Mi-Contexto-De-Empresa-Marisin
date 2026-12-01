@@ -6,7 +6,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688)](https://fastapi.tiangolo.com)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-1.2.24-purple)](https://langchain-ai.github.io/langgraph/)
-[![Tests](https://img.shields.io/badge/tests-1328%20passed-brightgreen)](#-tests)
+[![Tests](https://img.shields.io/badge/tests-1328%20passed-brightgreen)](#tests)
 
 > _Instructions in English in [README.md](./README.md)._
 
@@ -14,58 +14,58 @@
 
 Este monorepo reúne los sistemas, integraciones y agentes de IA construidos por la unidad interna **TrackFlow Tech** para sustituir trabajo manual: una API de inventario unificada, telemetría, pipelines de datos, un modelo de predicción de ventas, una base de conocimiento RAG, un agente de soporte con LangGraph con memoria y guardrails, un servidor MCP, un flujo agéntico de RFPs, notificaciones en tiempo real y una auditoría de seguridad completa (OWASP + NIST).
 
-📄 El briefing completo de la empresa está en [`CONTEXT.md`](./CONTEXT.md).
+El briefing completo de la empresa está en [`CONTEXT.md`](./CONTEXT.md).
 
 ---
 
-## 📦 Entregables
+## Entregables
 
 | # | Entregable | Stack | PR | Estado |
 |---|---|---|---|---|
-| 1 | **Módulos de lógica de negocio** — tipos y utilidades TypeScript compartidos de operaciones, reutilizados por los frontends | TypeScript (`src/`) | #1 | ✅ Completo |
-| 2 | **Web corporativa** — landing modular, formulario B2B con validaciones estrictas y marcado Schema.org `Organization` | Next.js 16, React 19, Tailwind CSS 4 | — | ✅ Completo |
-| 3 | **Backoffice** — panel interno de operaciones: inventario, órdenes, reporte semanal, asistente de conocimiento, RFPs y chat de soporte | Next.js 16, React 19, TypeScript | #13 | ✅ Completo |
-| 4 | **Talent Pipeline Tracker** — aplicación de gestión de candidatos | Next.js 16, React 19, TypeScript | — | ✅ Completo |
-| 5 | **Autenticación y gestión de usuarios** — login con JWT, registro, recuperación de contraseña por email, roles (`user`, `manager`, `admin`), perfiles y directorio de proveedores | FastAPI, python-jose, bcrypt (libpass), Resend, TinyDB | — | ✅ Completo |
-| 6 | **Gestor de incidencias** — API de incidencias con transiciones de estado, contrato de validación CSV y resumen, y su frontend (`uis/application`) | FastAPI, TinyDB, Next.js | — | ✅ Completo |
-| 7 | **API de inventario unificada** — productos, órdenes de entrada y salida y stock calculado por almacén | FastAPI, SQLModel, Supabase PostgreSQL | #9 | ✅ Completo |
-| 8 | **Contenedorización** — stack de Docker Compose para la API, los frontends y los servicios de infraestructura | Docker, Docker Compose | #10, #14 | ✅ Completo |
-| 9 | **Auditoría de serialización del backend** — contratos de respuesta Pydantic en todas las rutas | FastAPI, Pydantic v2, pytest | #12 | ✅ Completo |
-| 10 | **Auditoría de rendimiento frontend** — Lighthouse antes y después, correcciones de Core Web Vitals | Lighthouse, Next.js | #12 | ✅ Completo |
-| 11 | **Optimización con caching** — caché TTL en el backend, lazy loading y memoización en el frontend | FastAPI, React | #15 | ✅ Completo |
-| 12 | **Dev container** — Codespace reproducible con Python, Node y `uv` | Dev Containers | #16 | ✅ Completo |
-| 13 | **Telemetría** — diseño de eventos (20 eventos, JSON Schema), captura en el frontend con Web Vitals, almacenamiento y reporte técnico con 4 métricas en Pandas | Next.js, FastAPI, Supabase, Pandas | #17–#20 | ✅ Completo |
-| 14 | **Pipeline de Desempeño de Negocio** — reporte semanal de KPIs por almacén y cliente, 5 subflows, reintentos, caché y dashboard | Prefect 3.9, Pandas, Supabase | #21–#23 | ✅ Completo |
-| 15 | **Exportación nocturna de telemetría** — proceso en segundo plano programado con cron, con historial de ejecuciones en `job_runs` | Python, cron, Supabase | #24 | ✅ Completo |
-| 16 | **Cola de tareas asíncronas** — las corridas pesadas del pipeline pasan a un worker, con backoff exponencial y dead-letter queue | Celery 5.7, Redis 7, Flower | #25 | ✅ Completo |
-| 17 | **Modelo de predicción de ventas** — regresión de ingresos mensuales con split temporal y evaluación del modelo (validación cruzada, curva de aprendizaje, sesgo/varianza) | scikit-learn (Random Forest), Pandas, Matplotlib | #26, #27 | ✅ Completo |
-| 18 | **Base de conocimiento RAG** — asistente comercial sobre 4 documentos de políticas (SLA, devoluciones, cobertura de transportistas, tarifas de almacenamiento) | Qdrant 1.20, API compatible con OpenAI, FastAPI | #28 | ✅ Completo |
-| 19 | **Agente de soporte con LangGraph** — grafo con estado explícito, checkpointing y trazas, y tools en vivo de solo lectura (tickets, inventario) | LangGraph 1.2.24, httpx | #29, #30 | ✅ Completo |
-| 20 | **Servidor MCP con OAuth** — incidencias e inventario expuestos como tools MCP, protegidos con OAuth (MCP Auth + Logto); el agente lo consume como cliente MCP | MCP 1.30 (FastMCP), MCP Auth, langchain-mcp-adapters | #31 | ✅ Completo |
-| 21 | **Memoria y guardrails del agente** — memoria episódica curada con aprobación humana, system prompt seguro y guardias de entrada y salida | Redis, LangGraph | #32, #33 | ✅ Completo |
-| 22 | **Flujo agéntico de RFPs** — recepción y enrutado de PDFs, borradores por departamento con evaluadores y aprobación humana con arbitraje de conflictos | LangGraph, MarkItDown, checkpointer SQLite, Supabase | #34–#36 | ✅ Completo |
-| 23 | **Sistemas en tiempo real** — notificaciones SSE de nuevas RFPs y chat de soporte por WebSocket con streaming de tokens, interrupción y rehidratación | FastAPI (SSE, WebSocket), Next.js | #37, #38 / #41 | ✅ Completo |
-| 24 | **Auditoría OWASP Top 10** — línea base y correcciones en backend, frontend, sistema agéntico e infraestructura; laboratorio de bastionado del servidor | FastAPI, Docker, ufw, SSH | #39 | ✅ Completo |
-| 25 | **Integración segura de IA (NIST)** — informe NIST CSF 2.0, inventario de IA, límites de llamadas al LLM, saneado de la entrada, guardia de llamadas a tools y tests de prompt injection | FastAPI, LangGraph | #40 | ✅ Completo |
+| 1 | **Módulos de lógica de negocio** — tipos y utilidades TypeScript compartidos de operaciones, reutilizados por los frontends | TypeScript (`src/`) | #1 | Completo |
+| 2 | **Web corporativa** — landing modular, formulario B2B con validaciones estrictas y marcado Schema.org `Organization` | Next.js 16, React 19, Tailwind CSS 4 | — | Completo |
+| 3 | **Backoffice** — panel interno de operaciones: inventario, órdenes, reporte semanal, asistente de conocimiento, RFPs y chat de soporte | Next.js 16, React 19, TypeScript | #13 | Completo |
+| 4 | **Talent Pipeline Tracker** — aplicación de gestión de candidatos | Next.js 16, React 19, TypeScript | — | Completo |
+| 5 | **Autenticación y gestión de usuarios** — login con JWT, registro, recuperación de contraseña por email, roles (`user`, `manager`, `admin`), perfiles y directorio de proveedores | FastAPI, python-jose, bcrypt (libpass), Resend, TinyDB | — | Completo |
+| 6 | **Gestor de incidencias** — API de incidencias con transiciones de estado, contrato de validación CSV y resumen, y su frontend (`uis/application`) | FastAPI, TinyDB, Next.js | — | Completo |
+| 7 | **API de inventario unificada** — productos, órdenes de entrada y salida y stock calculado por almacén | FastAPI, SQLModel, Supabase PostgreSQL | #9 | Completo |
+| 8 | **Contenedorización** — stack de Docker Compose para la API, los frontends y los servicios de infraestructura | Docker, Docker Compose | #10, #14 | Completo |
+| 9 | **Auditoría de serialización del backend** — contratos de respuesta Pydantic en todas las rutas | FastAPI, Pydantic v2, pytest | #12 | Completo |
+| 10 | **Auditoría de rendimiento frontend** — Lighthouse antes y después, correcciones de Core Web Vitals | Lighthouse, Next.js | #12 | Completo |
+| 11 | **Optimización con caching** — caché TTL en el backend, lazy loading y memoización en el frontend | FastAPI, React | #15 | Completo |
+| 12 | **Dev container** — Codespace reproducible con Python, Node y `uv` | Dev Containers | #16 | Completo |
+| 13 | **Telemetría** — diseño de eventos (20 eventos, JSON Schema), captura en el frontend con Web Vitals, almacenamiento y reporte técnico con 4 métricas en Pandas | Next.js, FastAPI, Supabase, Pandas | #17–#20 | Completo |
+| 14 | **Pipeline de Desempeño de Negocio** — reporte semanal de KPIs por almacén y cliente, 5 subflows, reintentos, caché y dashboard | Prefect 3.9, Pandas, Supabase | #21–#23 | Completo |
+| 15 | **Exportación nocturna de telemetría** — proceso en segundo plano programado con cron, con historial de ejecuciones en `job_runs` | Python, cron, Supabase | #24 | Completo |
+| 16 | **Cola de tareas asíncronas** — las corridas pesadas del pipeline pasan a un worker, con backoff exponencial y dead-letter queue | Celery 5.7, Redis 7, Flower | #25 | Completo |
+| 17 | **Modelo de predicción de ventas** — regresión de ingresos mensuales con split temporal y evaluación del modelo (validación cruzada, curva de aprendizaje, sesgo/varianza) | scikit-learn (Random Forest), Pandas, Matplotlib | #26, #27 | Completo |
+| 18 | **Base de conocimiento RAG** — asistente comercial sobre 4 documentos de políticas (SLA, devoluciones, cobertura de transportistas, tarifas de almacenamiento) | Qdrant 1.20, API compatible con OpenAI, FastAPI | #28 | Completo |
+| 19 | **Agente de soporte con LangGraph** — grafo con estado explícito, checkpointing y trazas, y tools en vivo de solo lectura (tickets, inventario) | LangGraph 1.2.24, httpx | #29, #30 | Completo |
+| 20 | **Servidor MCP con OAuth** — incidencias e inventario expuestos como tools MCP, protegidos con OAuth (MCP Auth + Logto); el agente lo consume como cliente MCP | MCP 1.30 (FastMCP), MCP Auth, langchain-mcp-adapters | #31 | Completo |
+| 21 | **Memoria y guardrails del agente** — memoria episódica curada con aprobación humana, system prompt seguro y guardias de entrada y salida | Redis, LangGraph | #32, #33 | Completo |
+| 22 | **Flujo agéntico de RFPs** — recepción y enrutado de PDFs, borradores por departamento con evaluadores y aprobación humana con arbitraje de conflictos | LangGraph, MarkItDown, checkpointer SQLite, Supabase | #34–#36 | Completo |
+| 23 | **Sistemas en tiempo real** — notificaciones SSE de nuevas RFPs y chat de soporte por WebSocket con streaming de tokens, interrupción y rehidratación | FastAPI (SSE, WebSocket), Next.js | #37, #38 / #41 | Completo |
+| 24 | **Auditoría OWASP Top 10** — línea base y correcciones en backend, frontend, sistema agéntico e infraestructura; laboratorio de bastionado del servidor | FastAPI, Docker, ufw, SSH | #39 | Completo |
+| 25 | **Integración segura de IA (NIST)** — informe NIST CSF 2.0, inventario de IA, límites de llamadas al LLM, saneado de la entrada, guardia de llamadas a tools y tests de prompt injection | FastAPI, LangGraph | #40 | Completo |
 
 > El PR #38 (chat por WebSocket) se mergeó por error en su rama padre; sus 23 commits llegaron a `main` sin cambios con el PR #41.
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```text
 uis/                         # Interfaces de usuario (Next.js 16 + React 19)
-├── website/                 #   Web corporativa pública               → :3000
+├── website/                 #   Web corporativa pública               -> :3000
 ├── backoffice/              #   Panel interno: inventario, reporting,
-│                            #   conocimiento, RFPs, chat de soporte    → :3001
-├── application/             #   Auth, proveedores, perfil, incidencias → :3002
+│                            #   conocimiento, RFPs, chat de soporte    -> :3001
+├── application/             #   Auth, proveedores, perfil, incidencias -> :3002
 └── talent-pipeline-tracker/ #   Gestión de candidatos
 
 services/                    # Backend
 ├── api/                     #   API FastAPI principal (auth, usuarios,
 │                            #   proveedores, inventario, incidencias,
-│                            #   telemetría)                            → :8000
+│                            #   telemetría)                            -> :8000
 ├── agent/                   #   Agente de CX con LangGraph: grafo, tools,
 │                            #   memoria, harness/guardrails, chat WebSocket
 ├── knowledge/               #   Endpoints del RAG (/knowledge)
@@ -77,7 +77,7 @@ services/                    # Backend
 ├── dead_letter.py           #   Dead-letter queue
 └── sql/                     #   DDL de Supabase (job runs, DLQ, RFP, chat)
 
-mcps/trackflow_mcp/          # Servidor MCP (Streamable HTTP + OAuth)      → :8001
+mcps/trackflow_mcp/          # Servidor MCP (Streamable HTTP + OAuth)      -> :8001
 
 data/
 ├── raw/                     #   Datos de origen (CSV de ventas, PDFs de RFP)
@@ -100,7 +100,7 @@ memory-bank/                 # Registro de avance y un plan por proyecto (histor
 
 ---
 
-## 🔧 Puesta en marcha
+## Puesta en marcha
 
 **Requisitos:** Python ≥ 3.12, [`uv`](https://docs.astral.sh/uv/), Node.js con npm y Docker. El dev container (`.devcontainer/`) instala todo y ejecuta `uv sync`.
 
@@ -152,7 +152,7 @@ docker compose up -d worker      # worker de Celery como contenedor
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ```bash
 python -m pytest -q                       # suite completa: 1328 passed, 1 skipped
@@ -168,7 +168,7 @@ cd uis/backoffice && npm run typecheck    # comprobación de TypeScript
 
 ---
 
-## 🧠 Agente de soporte con LangGraph — Detalles clave
+## Agente de soporte con LangGraph — Detalles clave
 
 Agente de primera línea para el equipo de experiencia de cliente de Valentina Cruz ([`services/agent/`](./services/agent/)).
 
@@ -180,7 +180,7 @@ Agente de primera línea para el equipo de experiencia de cliente de Valentina C
 - **Endpoints:** `POST /agent/query`, `GET /agent/memory`, `GET /agent/guardrails/summary`, `WS /agent/chat/sessions/{id}/ws`.
 - **Docs:** [diseño del agente](./docs/agent/agent-design.md) · [tools](./docs/agent/agent-tools-design.md) · [memoria](./docs/agent-memory/memory-design.md) · [guardrails](./docs/agent-guardrails/guardrails-design.md).
 
-## 🔌 Servidor MCP — Detalles clave
+## Servidor MCP — Detalles clave
 
 - **Transporte:** Streamable HTTP en `:8001/mcp` ([`mcps/trackflow_mcp/`](./mcps/trackflow_mcp/)).
 - **OAuth:** MCP Auth (Protected Resource Metadata + JWT bearer con audiencia explícita); Logto como proveedor de identidad con apps M2M y `client_credentials`.
@@ -188,7 +188,7 @@ Agente de primera línea para el equipo de experiencia de cliente de Valentina C
 - **Mínimo privilegio:** clientes separados para admin y agente, y cada llamada queda auditada.
 - **Docs:** [`mcps/trackflow_mcp/README.md`](./mcps/trackflow_mcp/README.md).
 
-## 📚 Base de conocimiento RAG — Detalles clave
+## Base de conocimiento RAG — Detalles clave
 
 - **Corpus:** 4 documentos de políticas en español en [`docs/company-knowledge-base/`](./docs/company-knowledge-base/), divididos en 14 chunks semánticos.
 - **Base vectorial:** colección `trackflow_knowledge` de Qdrant (distancia coseno).
@@ -196,27 +196,27 @@ Agente de primera línea para el equipo de experiencia de cliente de Valentina C
 - **Frontend:** página del asistente de conocimiento en el backoffice (`/knowledge`).
 - **Docs:** [`docs/rag/rag-design.md`](./docs/rag/rag-design.md).
 
-## 📄 Flujo agéntico de RFPs — Detalles clave
+## Flujo agéntico de RFPs — Detalles clave
 
 - **Parte 1 · Recepción:** `POST /rfp/tickets` recibe un PDF (202), MarkItDown lo convierte y un grafo dedicado `rfp_intake` lo clasifica, extrae los metadatos y reparte el trabajo con `Send`, un worker por departamento.
 - **Parte 2 · Borradores:** un agente generador por departamento (almacén, última milla, logística inversa) y evaluadores deterministas (legibilidad, pertinencia, cumplimiento del BRIEFING), con un máximo de 3 iteraciones.
 - **Parte 3 · Aprobación:** grafos con checkpointer SQLite que se detienen con `interrupt()` hasta que cada responsable de departamento aprueba, rechaza o pide cambios; detección y arbitraje de conflictos; documento final y traza completa.
 - **Docs:** [recepción](./docs/rfp-intake/rfp-intake-design.md) · [borradores](./docs/rfp-drafting/rfp-drafting-design.md) · [aprobación](./docs/rfp-approval/rfp-approval-design.md).
 
-## ⚡ Tiempo real — Detalles clave
+## Tiempo real — Detalles clave
 
 - **SSE:** `GET /realtime/events` envía `rfp_ticket_created` al backoffice, con keep-alive, replay con `Last-Event-ID` y `resync` de respaldo.
 - **Chat por WebSocket:** el mismo agente de CX envía los tokens al backoffice en streaming, se puede detener a mitad de respuesta y la conversación se rehidrata desde PostgreSQL tras una reconexión.
 - **Docs:** [diseño SSE](./docs/realtime-sse/sse-design.md) · [diseño del chat WebSocket](./docs/agent-chat-ws/chat-ws-design.md).
 
-## 📊 Datos, pipelines y modelos — Detalles clave
+## Datos, pipelines y modelos — Detalles clave
 
 - **Telemetría:** 20 eventos con JSON Schema, captura de Web Vitals, almacenamiento validado en Supabase y `GET /telemetry/report` con 4 métricas técnicas ([plan](./docs/telemetry/telemetry-plan.md), [reporte](./docs/telemetry/technical-report.md)).
 - **Pipeline de negocio:** reporte semanal por almacén y cliente con subflows de Prefect 3 ([diseño](./data/pipelines/PIPELINE_DESIGN.md)).
 - **Procesos en segundo plano:** exportación nocturna con cron y cola de Celery con backoff y dead-letter queue ([tareas asíncronas](./docs/async-tasks/README.md)).
 - **Predicción de ventas:** Random Forest sobre el conjunto de prueba 2024–2025 — RMSE del 4,0 % del ingreso medio, MAPE 3,43 %, R² 0,907 ([modelo](./docs/sales-forecast/README.md)).
 
-## 🔒 Seguridad — Detalles clave
+## Seguridad — Detalles clave
 
 - **OWASP Top 10 (2021):** sonda de la línea base 1/8 → 8/8 tras las correcciones; control de acceso en todas las rutas, límite de intentos de login, cabeceras de seguridad, contenedores sin root, puertos solo en loopback y laboratorio de bastionado del servidor (SSH solo con clave, ufw, permisos) ([auditoría](./docs/owasp/OWASP_TOP10_AUDIT.md)).
 - **NIST CSF 2.0:** inventario de IA con responsables, presupuesto de llamadas al LLM, saneado de la entrada, una única guardia antes de cada llamada MCP, confirmación humana para despachos de alto valor, escáner de secretos y tests reproducibles de prompt injection ([informe](./docs/nist/NIST_SECURITY_REPORT.md)).
@@ -224,7 +224,7 @@ Agente de primera línea para el equipo de experiencia de cliente de Valentina C
 
 ---
 
-## 📁 Documentación clave
+## Documentación clave
 
 | Fichero | Contenido |
 |---|---|
