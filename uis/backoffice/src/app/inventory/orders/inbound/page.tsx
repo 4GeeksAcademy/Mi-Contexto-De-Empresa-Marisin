@@ -131,7 +131,7 @@ export default function InboundOrderPage() {
             name="sku"
             value={selectedSkuId}
             onChange={(e) => setSelectedSkuId(e.target.value)}
-            className="w-full border border-gray-300 p-2 rounded-md focus:ring-green-500 focus:border-green-500"
+            className="w-full border border-gray-300 p-2 rounded-md focus:ring-blue-500 focus:border-blue-500"
             required
           >
             {products.map((p) => (
@@ -148,7 +148,7 @@ export default function InboundOrderPage() {
             name="warehouse"
             value={warehouse}
             onChange={(e) => setWarehouse(e.target.value)}
-            className="w-full border border-gray-300 p-2 rounded-md focus:ring-green-500 focus:border-green-500"
+            className="w-full border border-gray-300 p-2 rounded-md focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="Los Angeles">Los Angeles (EE.UU.)</option>
             <option value="Zaragoza">Zaragoza (España)</option>
@@ -163,7 +163,7 @@ export default function InboundOrderPage() {
             min="1"
             value={quantity}
             onChange={(e) => setQuantity(parseInt(e.target.value, 10) || 1)}
-            className="w-full border border-gray-300 p-2 rounded-md focus:ring-green-500 focus:border-green-500"
+            className="w-full border border-gray-300 p-2 rounded-md focus:ring-blue-500 focus:border-blue-500"
             required
           />
         </div>
@@ -171,7 +171,7 @@ export default function InboundOrderPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition disabled:opacity-50"
+          className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2 px-4 rounded-md transition disabled:opacity-50"
         >
           {loading ? "Registrando..." : "Guardar Entrada de Stock"}
         </button>
