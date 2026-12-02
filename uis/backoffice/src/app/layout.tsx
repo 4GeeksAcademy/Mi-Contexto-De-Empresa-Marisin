@@ -15,8 +15,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="es">
       <body>
         <TelemetryProvider>
-          <BackofficeNav />
-          {children}
+          {/* Menú lateral azul marino a la izquierda y contenido a la derecha */}
+          <div className="min-h-screen md:flex">
+            <BackofficeNav />
+            <div className="min-w-0 flex-1 bg-gray-50">{children}</div>
+          </div>
         </TelemetryProvider>
       </body>
     </html>
