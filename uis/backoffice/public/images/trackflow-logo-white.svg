@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">TrackFlow</title>
+  <desc id="desc">Logotipo de TrackFlow con un cubo geométrico en azul y el nombre en blanco y cian, para fondos azul marino.</desc>
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19C5F4"/>
+      <stop offset="1" stop-color="#0086E8"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0877C9"/>
+      <stop offset="1" stop-color="#062B59"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087ACB"/>
+      <stop offset="1" stop-color="#00AEEF"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#079BEA"/>
+      <stop offset="1" stop-color="#08B9F2"/>
+    </linearGradient>
+  </defs>
+  <!-- Isometric open-cube mark -->
+  <g transform="translate(24 22)" stroke-linejoin="round">
+    <path d="M18 77 148 8 278 77 148 151Z" fill="url(#top)"/>
+    <path d="M18 77 148 151 148 292 18 218Z" fill="url(#left)"/>
+    <path d="M278 77 148 151 148 292 278 218Z" fill="url(#right)"/>
+    <path d="M148 151 208 117 278 77 278 218 148 292Z" fill="none" opacity=".14"/>
+    <path d="M18 77 148 8 278 77 208 117 148 151Z" fill="none" stroke="#55D8FF" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M148 151 208 117 208 218 148 252Z" fill="#062D5C" opacity=".42"/>
+  </g>
+  <text x="350" y="207" font-family="Arial, Helvetica, sans-serif" font-size="142" font-weight="800" letter-spacing="-4"><tspan fill="#FFFFFF">Track</tspan><tspan fill="url(#flow)">Flow</tspan></text>
+</svg>
