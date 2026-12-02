@@ -158,27 +158,27 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
-        <p className="text-sm text-slate-400">Cargando tu perfil...</p>
+      <main className="flex min-h-screen items-center justify-center bg-white px-6">
+        <p className="text-sm text-slate-500">Cargando tu perfil...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-6 py-12 text-white">
+    <main className="min-h-screen bg-white px-6 py-12 text-slate-900">
       <div className="mx-auto max-w-2xl">
         <header className="mb-8 flex items-start justify-between gap-4">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-700">
               TrackFlow
             </p>
             <h1 className="text-3xl font-bold tracking-tight">Mi cuenta</h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-500">
               Administra tus datos personales.
             </p>
           </div>
           <button
-            className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-red-400 hover:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-400/40"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:border-red-400 hover:text-red-800 focus:outline-none focus:ring-2 focus:ring-red-400/40"
             onClick={handleLogout}
             type="button"
           >
@@ -186,14 +186,14 @@ export default function ProfilePage() {
           </button>
         </header>
 
-        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl shadow-slate-950/50">
+        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-2xl shadow-slate-200/60">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor="email">
+              <label className="mb-2 block text-sm font-medium text-slate-800" htmlFor="email">
                 Email
               </label>
               <input
-                className="w-full cursor-not-allowed rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-3 text-slate-400 outline-none"
+                className="w-full cursor-not-allowed rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-500 outline-none"
                 id="email"
                 readOnly
                 type="email"
@@ -202,12 +202,12 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor="name">
+              <label className="mb-2 block text-sm font-medium text-slate-800" htmlFor="name">
                 Nombre
               </label>
               <input
                 autoComplete="name"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
                 id="name"
                 onChange={(event) => updateField("name", event.target.value)}
                 placeholder="Tu nombre"
@@ -217,12 +217,12 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor="phone">
+              <label className="mb-2 block text-sm font-medium text-slate-800" htmlFor="phone">
                 Teléfono
               </label>
               <input
                 autoComplete="tel"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
                 id="phone"
                 onChange={(event) => updateField("phone", event.target.value)}
                 placeholder="+34 600 000 000"
@@ -232,12 +232,12 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-200" htmlFor="address">
+              <label className="mb-2 block text-sm font-medium text-slate-800" htmlFor="address">
                 Dirección
               </label>
               <textarea
                 autoComplete="street-address"
-                className="min-h-28 w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                className="min-h-28 w-full resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
                 id="address"
                 onChange={(event) => updateField("address", event.target.value)}
                 placeholder="Calle, ciudad"
@@ -248,7 +248,7 @@ export default function ProfilePage() {
             {error && (
               <p
                 aria-live="polite"
-                className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                 role="alert"
               >
                 {error}
@@ -258,7 +258,7 @@ export default function ProfilePage() {
             {message && (
               <p
                 aria-live="polite"
-                className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
+                className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
                 role="status"
               >
                 {message}
@@ -266,7 +266,7 @@ export default function ProfilePage() {
             )}
 
             <button
-              className="flex w-full items-center justify-center rounded-lg bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center rounded-lg bg-cyan-700 px-4 py-3 font-semibold text-white transition hover:bg-cyan-800 focus:outline-none focus:ring-2 focus:ring-cyan-600 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={saving}
               type="submit"
             >

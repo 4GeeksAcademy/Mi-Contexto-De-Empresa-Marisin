@@ -1,14 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b1220;
-  --panel: #111c30;
-  --panel-soft: #172842;
-  --text: #e5edf7;
-  --muted: #91a3bd;
-  --accent: #2dd4bf;
-  --accent-2: #f59e0b;
-  --danger: #fb7185;
+  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian (tema claro, igual que el backoffice) */
+  --bg: #f5f7fa;
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --text: #0f1f33;
+  --muted: #64748b;
+  --accent: #0f2744;
+  --accent-2: #0f2744;
+  --danger: #be123c;
+}
+
+/*
+ * El acento de application usa las clases cian de Tailwind; aquí se redefinen a
+ * azul marino (tonos oscuros) y azul (focos), igual que el backoffice.
+ */
+@theme {
+  --color-cyan-50: #eef2f7;
+  --color-cyan-100: #e2e8f0;
+  --color-cyan-200: #cbd5e1;
+  --color-cyan-300: #93c5fd;
+  --color-cyan-400: #3b82f6;
+  --color-cyan-500: #2563eb;
+  --color-cyan-600: #2563eb;
+  --color-cyan-700: #0f2744;
+  --color-cyan-800: #1b365d;
+  --color-cyan-900: #0a1c33;
+  --color-cyan-950: #0a1c33;
 }
 
 * {
@@ -23,10 +42,7 @@ body {
 
 body {
   color: var(--text);
-  background:
-    radial-gradient(circle at 5% 0%, rgba(45, 212, 191, 0.15), transparent 28%),
-    radial-gradient(circle at 95% 10%, rgba(245, 158, 11, 0.11), transparent 26%),
-    linear-gradient(165deg, #0b1220 0%, #0e1a2f 46%, #081123 100%);
+  background: var(--bg);
 }
 
 .dashboard-shell {

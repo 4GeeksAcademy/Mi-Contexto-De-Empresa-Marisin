@@ -2,7 +2,7 @@ export function ContactFooter() {
   return (
     <>
       <section className="section-shell mt-16 rounded-3xl border border-black/5 bg-[var(--surface)] p-8 md:p-10">
-        <h2 className="text-2xl font-semibold md:text-3xl" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+        <h2 className="text-2xl font-semibold md:text-3xl">
           Equipo comercial
         </h2>
         <div className="mt-5 grid gap-6 md:grid-cols-2">

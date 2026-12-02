@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f3eb;
+  /* Paleta TrackFlow: azul marino, blanco, grises y acento azul */
+  --background: #f5f7fa;
   --surface: #ffffff;
-  --surface-soft: #fef9ef;
-  --text: #1d2a2f;
-  --muted: #5f6b71;
-  --brand: #0f7b6c;
-  --brand-strong: #0a5c53;
-  --accent: #ef8354;
-  --ring: #204046;
+  --surface-soft: #f1f5f9;
+  --text: #0f1f33;
+  --muted: #5b6b7f;
+  --brand: #0f2744;
+  --brand-strong: #0a1c33;
+  --accent: #1d4ed8;
+  --ring: #1d4ed8;
 }
 
 * {
@@ -24,10 +25,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  background:
-    radial-gradient(circle at 12% 6%, rgba(239, 131, 84, 0.19), transparent 35%),
-    radial-gradient(circle at 94% 8%, rgba(15, 123, 108, 0.16), transparent 38%),
-    linear-gradient(180deg, #fef9ef 0%, #f6f3eb 45%, #ffffff 100%);
+  background: var(--background);
 }
 
 main {
@@ -51,7 +49,7 @@ main {
   width: 140px;
   height: 140px;
   border-radius: 999px;
-  background: rgba(239, 131, 84, 0.13);
+  background: transparent;
   pointer-events: none;
 }
 
