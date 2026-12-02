@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian */
+  /* Paleta TrackFlow: azul marino, blanco, grises y acento azul */
   --background: #f5f7fa;
   --surface: #ffffff;
   --surface-soft: #f1f5f9;
@@ -9,8 +9,8 @@
   --muted: #5b6b7f;
   --brand: #0f2744;
   --brand-strong: #0a1c33;
-  --accent: #0e7490;
-  --ring: #0e7490;
+  --accent: #1d4ed8;
+  --ring: #1d4ed8;
 }
 
 * {

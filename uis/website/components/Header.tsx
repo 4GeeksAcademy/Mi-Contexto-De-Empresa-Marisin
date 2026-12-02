@@ -9,7 +9,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-black/5 bg-[rgba(255,255,255,0.82)] backdrop-blur-md">
       <div className="section-shell flex items-center justify-between py-4">
-        <div className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+        <div className="text-lg font-semibold tracking-tight">
           TrackFlow
         </div>
         <nav aria-label="Navegacion principal" className="hidden gap-6 text-sm md:flex">

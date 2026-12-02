@@ -9,7 +9,7 @@ export function BenefitsSection() {
   return (
     <section className="section-shell py-16 md:py-20">
       <div className="mb-8">
-        <h2 className="text-3xl font-semibold md:text-4xl" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+        <h2 className="text-3xl font-semibold md:text-4xl">
           Por que TrackFlow
         </h2>
       </div>

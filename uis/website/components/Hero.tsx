@@ -8,7 +8,6 @@ export function Hero() {
           </p>
           <h1
             className="max-w-[14ch] text-4xl leading-tight font-semibold md:text-6xl"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
           >
             Logistica que escala con tu e-commerce
           </h1>

@@ -65,7 +65,6 @@ export function LazyLeadForm() {
       <div className="mb-8 max-w-2xl">
         <h2
           className="text-3xl font-semibold md:text-4xl"
-          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
         >
           Conversemos sobre tu operacion
         </h2>
