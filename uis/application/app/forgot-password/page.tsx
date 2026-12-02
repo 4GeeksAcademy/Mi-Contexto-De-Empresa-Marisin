@@ -27,6 +27,8 @@ export default function ForgotPasswordPage() {
   return (
     <main className="mx-auto flex min-h-screen w-[min(500px,92%)] items-center py-10">
       <section className="w-full rounded-3xl border border-slate-200 bg-[var(--panel)] p-7 shadow-sm md:p-9">
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de la marca */}
+        <img src="/images/trackflow-logo.svg" alt="TrackFlow" width={150} height={40} className="mb-5 h-10 w-auto" />
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 uppercase">Account recovery</p>
         <h1 className="mt-3 text-3xl font-semibold text-slate-900">Recupera tu contraseña</h1>
         <p className="mt-2 text-sm leading-6 text-slate-600">Introduce tu email corporativo y te enviaremos instrucciones para continuar.</p>

@@ -5,6 +5,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="dashboard-shell py-8 md:py-10">
       <header className="rounded-3xl border border-slate-200 bg-[var(--panel)] p-6 shadow-sm md:p-8">
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de la marca */}
+        <img src="/images/trackflow-logo.svg" alt="TrackFlow" width={150} height={40} className="mb-5 h-10 w-auto" />
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 uppercase">TrackFlow Internal Console</p>
         <h1
           className="mt-2 text-3xl font-semibold text-slate-900 md:text-4xl"
