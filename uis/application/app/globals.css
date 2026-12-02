@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian */
-  --bg: #0a1c33;
-  --panel: #0f2744;
-  --panel-soft: #16325a;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #22d3ee;
-  --accent-2: #38bdf8;
-  --danger: #fb7185;
+  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian (tema claro, como website y backoffice) */
+  --bg: #f5f7fa;
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --text: #0f1f33;
+  --muted: #64748b;
+  --accent: #0e7490;
+  --accent-2: #0f2744;
+  --danger: #be123c;
 }
 
 * {

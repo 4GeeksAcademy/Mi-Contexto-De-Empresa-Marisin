@@ -51,23 +51,23 @@ export function TalentPanel() {
   };
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-[var(--panel)] p-5 shadow-xl shadow-black/25 md:p-6">
+    <section className="rounded-3xl border border-slate-200 bg-[var(--panel)] p-5 shadow-xl shadow-slate-200/60 md:p-6">
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-white">Talent Pipeline Tracker (Hito 3)</h2>
-          <p className="mt-1 text-sm text-slate-300">Consumido desde el servicio existente del monorepo, sin duplicar logica.</p>
+          <h2 className="text-xl font-semibold text-slate-900">Talent Pipeline Tracker (Hito 3)</h2>
+          <p className="mt-1 text-sm text-slate-600">Consumido desde el servicio existente del monorepo, sin duplicar logica.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Buscar por nombre o email"
-            className="rounded-lg border border-slate-600 bg-[var(--panel-soft)] px-3 py-2 text-sm text-slate-100"
+            className="rounded-lg border border-slate-300 bg-[var(--panel-soft)] px-3 py-2 text-sm text-slate-900"
           />
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
-            className="rounded-lg border border-slate-600 bg-[var(--panel-soft)] px-3 py-2 text-sm text-slate-100"
+            className="rounded-lg border border-slate-300 bg-[var(--panel-soft)] px-3 py-2 text-sm text-slate-900"
           >
             <option value="">Todos los estados</option>
             <option value="new">new</option>
@@ -83,14 +83,14 @@ export function TalentPanel() {
               void loadCandidates();
             }}
             disabled={isLoading}
-            className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+            className="rounded-lg bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800"
           >
             {isLoading ? "Cargando..." : "Cargar"}
           </button>
         </div>
       </div>
 
-      {uiState === "idle" ? <p className="text-sm text-slate-300">Pulsa Cargar para consultar candidaturas actuales.</p> : null}
+      {uiState === "idle" ? <p className="text-sm text-slate-600">Pulsa Cargar para consultar candidaturas actuales.</p> : null}
       {uiState === "loading" ? <LoadingBlock label="Consultando candidaturas..." /> : null}
       {uiState === "error" ? <ErrorBlock message={errorMessage || talentErrorMessage} onRetry={() => { void loadCandidates(); }} /> : null}
 
@@ -103,18 +103,18 @@ export function TalentPanel() {
           </div>
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Listado de candidaturas</h3>
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Listado de candidaturas</h3>
               {(candidates?.length ?? 0) === 0 ? (
-                <p className="mt-3 text-sm text-slate-300">No hay resultados para el filtro seleccionado.</p>
+                <p className="mt-3 text-sm text-slate-600">No hay resultados para el filtro seleccionado.</p>
               ) : (
                 <ul className="mt-3 max-h-80 space-y-2 overflow-auto pr-1">
                   {(candidates ?? []).slice(0, 15).map((candidate) => (
-                    <li key={candidate?.id || candidate?.email || candidate?.name} className="rounded-xl border border-white/10 bg-[#12233e] p-3 text-sm text-slate-100">
+                    <li key={candidate?.id || candidate?.email || candidate?.name} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900">
                       <p className="font-semibold">{candidate?.name || "Sin nombre"}</p>
-                      <p className="text-xs text-slate-300">{candidate?.email || "Sin email"}</p>
-                      <p className="mt-1 text-xs text-cyan-100">{candidate?.position || "Sin puesto"}</p>
-                      <p className="mt-1 text-xs text-slate-300">
+                      <p className="text-xs text-slate-600">{candidate?.email || "Sin email"}</p>
+                      <p className="mt-1 text-xs text-cyan-800">{candidate?.position || "Sin puesto"}</p>
+                      <p className="mt-1 text-xs text-slate-600">
                         Estado: {candidate?.status || "Sin estado"} · Etapa: {candidate?.stage || "Sin etapa"}
                       </p>
                     </li>
@@ -123,22 +123,22 @@ export function TalentPanel() {
               )}
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Distribucion por estado</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Distribucion por estado</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-800">
                 {Object.entries(statusDistribution).map(([label, count]) => (
                   <li key={label} className="flex items-center justify-between">
                     <span>{label}</span>
-                    <span className="rounded-full bg-[#213759] px-2 py-0.5 text-xs">{count}</span>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">{count}</span>
                   </li>
                 ))}
               </ul>
-              <h3 className="mt-4 text-sm font-semibold tracking-wide text-cyan-200 uppercase">Distribucion por etapa</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+              <h3 className="mt-4 text-sm font-semibold tracking-wide text-cyan-800 uppercase">Distribucion por etapa</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-800">
                 {Object.entries(stageDistribution).map(([label, count]) => (
                   <li key={label} className="flex items-center justify-between">
                     <span>{label}</span>
-                    <span className="rounded-full bg-[#213759] px-2 py-0.5 text-xs">{count}</span>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">{count}</span>
                   </li>
                 ))}
               </ul>
@@ -151,18 +151,18 @@ export function TalentPanel() {
 }
 
 function LoadingBlock({ label }: { label: string }) {
-  return <div className="flex items-center gap-3 text-sm text-cyan-200"><span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-200 border-t-transparent" />{label}</div>;
+  return <div className="flex items-center gap-3 text-sm text-cyan-800"><span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-200 border-t-transparent" />{label}</div>;
 }
 
 function ErrorBlock({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <div role="alert" className="flex flex-col gap-3 rounded-xl border border-rose-300/20 bg-rose-300/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"><span>{message}</span><button type="button" onClick={onRetry} className="rounded-lg border border-rose-200/50 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-200/10">Reintentar</button></div>;
+  return <div role="alert" className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"><span>{message}</span><button type="button" onClick={onRetry} className="rounded-lg border border-rose-200 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-50">Reintentar</button></div>;
 }
 
 function Metric({ title, value }: { title: string; value: string }) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-[#1b2e4a] p-4">
-      <p className="text-xs tracking-wide text-slate-300 uppercase">{title}</p>
-      <p className="mt-1 text-2xl font-semibold text-white">{value}</p>
+    <article className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <p className="text-xs tracking-wide text-slate-600 uppercase">{title}</p>
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
     </article>
   );
 }

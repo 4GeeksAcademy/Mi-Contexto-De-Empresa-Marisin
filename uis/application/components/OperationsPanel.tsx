@@ -87,13 +87,13 @@ export function OperationsPanel() {
   }, [loadSnapshot]);
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-[var(--panel)] p-5 shadow-xl shadow-black/25 md:p-6">
+    <section className="rounded-3xl border border-slate-200 bg-[var(--panel)] p-5 shadow-xl shadow-slate-200/60 md:p-6">
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <h2 className="text-xl font-semibold text-white">Resumen operativo (Hito 2)</h2>
-        <label className="flex items-center gap-2 text-sm text-slate-300">
+        <h2 className="text-xl font-semibold text-slate-900">Resumen operativo (Hito 2)</h2>
+        <label className="flex items-center gap-2 text-sm text-slate-600">
           Filtrar por origen:
           <select
-            className="rounded-lg border border-slate-600 bg-[var(--panel-soft)] px-2 py-1 text-slate-100"
+            className="rounded-lg border border-slate-300 bg-[var(--panel-soft)] px-2 py-1 text-slate-900"
             value={selectedOrigin}
             onChange={(event) => setSelectedOrigin(event.target.value as "all" | "Los Angeles" | "Zaragoza")}
           >
@@ -125,9 +125,9 @@ export function OperationsPanel() {
           </div>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Alertas y riesgos</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Alertas y riesgos</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-800">
                 <li>SKUs con stock bajo: {snapshot?.lowStockSkus?.length ?? 0}</li>
                 <li>Clientes con alto riesgo de churn: {snapshot?.atRiskClients?.length ?? 0}</li>
                 <li>Devoluciones con revision humana obligatoria: {snapshot?.mandatoryHumanReview ?? 0}</li>
@@ -135,17 +135,17 @@ export function OperationsPanel() {
               </ul>
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Lookup de tracking</h3>
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Lookup de tracking</h3>
               <div className="mt-3 flex flex-col gap-2">
                 <input
                   value={trackingLookup}
                   onChange={(event) => setTrackingLookup(event.target.value)}
-                  className="rounded-lg border border-slate-600 bg-[#12233e] px-3 py-2 text-sm text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900"
                   placeholder="TRK-UPS-01"
                 />
                 {snapshot.trackingResult ? (
-                  <p className="text-sm text-slate-200">
+                  <p className="text-sm text-slate-800">
                     {snapshot?.trackingResult?.trackingNumber || "Sin tracking"} · {snapshot?.trackingResult?.carrierName || "Sin carrier"} · {snapshot?.trackingResult?.status || "Sin estado"} · {snapshot?.trackingResult?.costEuro ?? 0} EUR
                   </p>
                 ) : (
@@ -156,27 +156,27 @@ export function OperationsPanel() {
           </div>
 
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Top envios por coste</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Top envios por coste</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-800">
                 {(snapshot?.expensiveShipments ?? []).map((shipment) => (
                   <li key={shipment?.id || `${shipment?.carrierName}-${shipment?.costEuro}`} className="flex items-center justify-between gap-2">
                     <span>
                       {shipment?.id || "Sin id"} · {shipment?.carrierName || "Sin carrier"}
                     </span>
-                    <span className="font-semibold text-amber-300">{(shipment?.costEuro ?? 0).toFixed(2)} EUR</span>
+                    <span className="font-semibold text-amber-700">{(shipment?.costEuro ?? 0).toFixed(2)} EUR</span>
                   </li>
                 ))}
               </ul>
             </article>
 
-            <article className="rounded-2xl border border-white/10 bg-[var(--panel-soft)] p-4">
-              <h3 className="text-sm font-semibold tracking-wide text-cyan-200 uppercase">Agrupacion por carrier</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+            <article className="rounded-2xl border border-slate-200 bg-[var(--panel-soft)] p-4">
+              <h3 className="text-sm font-semibold tracking-wide text-cyan-800 uppercase">Agrupacion por carrier</h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-800">
                 {Object.entries(snapshot?.shipmentByCarrier ?? {}).map(([carrier, carrierShipments]) => (
                   <li key={carrier} className="flex items-center justify-between gap-2">
                     <span>{carrier}</span>
-                    <span className="rounded-full bg-[#213759] px-2 py-0.5 text-xs text-cyan-100">{carrierShipments?.length ?? 0} envios</span>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-cyan-800">{carrierShipments?.length ?? 0} envios</span>
                   </li>
                 ))}
               </ul>
@@ -189,19 +189,19 @@ export function OperationsPanel() {
 }
 
 function LoadingBlock({ label }: { label: string }) {
-  return <div className="mb-3 flex items-center gap-3 text-sm text-cyan-200"><span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-200 border-t-transparent" />{label}</div>;
+  return <div className="mb-3 flex items-center gap-3 text-sm text-cyan-800"><span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-200 border-t-transparent" />{label}</div>;
 }
 
 function ErrorBlock({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <div role="alert" className="mb-3 flex flex-col gap-3 rounded-xl border border-rose-300/20 bg-rose-300/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"><span>{message}</span><button type="button" onClick={onRetry} className="rounded-lg border border-rose-200/50 px-3 py-1.5 font-semibold text-rose-100 hover:bg-rose-200/10">Reintentar</button></div>;
+  return <div role="alert" className="mb-3 flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"><span>{message}</span><button type="button" onClick={onRetry} className="rounded-lg border border-rose-200 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-50">Reintentar</button></div>;
 }
 
 function KpiCard({ title, value, detail }: { title: string; value: string; detail: string }) {
   return (
-    <article className="rounded-2xl border border-white/10 bg-[#1b2e4a] p-4">
-      <p className="text-xs tracking-wide text-slate-300 uppercase">{title}</p>
-      <p className="mt-1 text-2xl font-semibold text-white">{value}</p>
-      <p className="mt-1 text-xs text-slate-400">{detail}</p>
+    <article className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <p className="text-xs tracking-wide text-slate-600 uppercase">{title}</p>
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
+      <p className="mt-1 text-xs text-slate-500">{detail}</p>
     </article>
   );
 }
