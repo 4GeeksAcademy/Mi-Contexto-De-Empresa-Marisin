@@ -164,7 +164,7 @@ export function OperationsPanel() {
                     <span>
                       {shipment?.id || "Sin id"} · {shipment?.carrierName || "Sin carrier"}
                     </span>
-                    <span className="font-semibold text-amber-700">{(shipment?.costEuro ?? 0).toFixed(2)} EUR</span>
+                    <span className="font-semibold text-slate-900">{(shipment?.costEuro ?? 0).toFixed(2)} EUR</span>
                   </li>
                 ))}
               </ul>

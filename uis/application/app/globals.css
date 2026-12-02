@@ -1,15 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian (tema claro, como website y backoffice) */
+  /* Paleta TrackFlow: azul marino, blanco, grises y acento cian (tema claro, igual que el backoffice) */
   --bg: #f5f7fa;
   --panel: #ffffff;
   --panel-soft: #f8fafc;
   --text: #0f1f33;
   --muted: #64748b;
-  --accent: #0e7490;
+  --accent: #0f2744;
   --accent-2: #0f2744;
   --danger: #be123c;
+}
+
+/*
+ * El acento de application usa las clases cian de Tailwind; aquí se redefinen a
+ * azul marino (tonos oscuros) y azul (focos), igual que el backoffice.
+ */
+@theme {
+  --color-cyan-50: #eef2f7;
+  --color-cyan-100: #e2e8f0;
+  --color-cyan-200: #cbd5e1;
+  --color-cyan-300: #93c5fd;
+  --color-cyan-400: #3b82f6;
+  --color-cyan-500: #2563eb;
+  --color-cyan-600: #2563eb;
+  --color-cyan-700: #0f2744;
+  --color-cyan-800: #1b365d;
+  --color-cyan-900: #0a1c33;
+  --color-cyan-950: #0a1c33;
 }
 
 * {

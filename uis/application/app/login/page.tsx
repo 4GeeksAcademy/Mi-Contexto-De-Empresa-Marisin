@@ -41,7 +41,6 @@ export default function LoginPage() {
         </p>
         <h1
           className="mt-3 text-3xl font-semibold text-slate-900"
-          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
         >
           Iniciar sesión
         </h1>

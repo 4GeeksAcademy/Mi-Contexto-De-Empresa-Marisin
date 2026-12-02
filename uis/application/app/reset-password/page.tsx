@@ -40,7 +40,7 @@ function ResetPasswordForm() {
   return (
     <section className="w-full rounded-3xl border border-slate-200 bg-[var(--panel)] p-7 shadow-sm md:p-9">
       <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 uppercase">Account recovery</p>
-      <h1 className="mt-3 text-3xl font-semibold text-slate-900" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Crea una nueva contraseña</h1>
+      <h1 className="mt-3 text-3xl font-semibold text-slate-900">Crea una nueva contraseña</h1>
       <p className="mt-2 text-sm leading-6 text-slate-600">Elige una contraseña segura para volver a acceder a TrackFlow.</p>
       <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
         <label className="block text-sm text-slate-800">Nueva contraseña<input className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none focus:border-cyan-600" type="password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /></label>

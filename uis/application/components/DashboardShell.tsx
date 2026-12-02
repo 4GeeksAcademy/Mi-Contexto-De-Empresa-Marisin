@@ -8,7 +8,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700 uppercase">TrackFlow Internal Console</p>
         <h1
           className="mt-2 text-3xl font-semibold text-slate-900 md:text-4xl"
-          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
         >
           Backoffice de Operaciones y Talento
         </h1>
